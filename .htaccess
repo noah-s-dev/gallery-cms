@@ -1,0 +1,20 @@
+# Gallery CMS .htaccess Configuration
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Basic security - prevent access to sensitive files
+<FilesMatch "\.(sql|md|txt|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to includes directory
+RewriteRule ^includes/ - [F,L]
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+</IfModule>
+
